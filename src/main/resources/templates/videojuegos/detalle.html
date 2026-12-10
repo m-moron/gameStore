@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head(${videojuego.titulo})}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="mb-0" th:text="${videojuego.titulo}">Título</h1>
+        <a th:href="@{/videojuegos}" class="btn btn-outline-secondary">← Volver al listado</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <img th:if="${videojuego.imagen != null}" th:src="@{'/uploads/' + ${videojuego.imagen}}"
+                 th:alt="${videojuego.titulo}" class="img-fluid rounded border">
+            <div th:if="${videojuego.imagen == null}" class="border rounded p-5 text-center text-muted bg-light">Sin imagen</div>
+        </div>
+
+        <div class="col-md-8">
+            <p class="lead" th:text="${videojuego.descripcion}">Descripción</p>
+
+            <dl class="row">
+                <dt class="col-sm-4">Categoría</dt>
+                <dd class="col-sm-8" th:text="${videojuego.categoria.nombre}">Categoría</dd>
+                <dt class="col-sm-4">Plataforma</dt>
+                <dd class="col-sm-8" th:text="${videojuego.plataforma != null} ? ${videojuego.plataforma.nombre} : '—'">Plataforma</dd>
+                <dt class="col-sm-4">Desarrolladora</dt>
+                <dd class="col-sm-8" th:text="${videojuego.desarrolladora != null} ? ${videojuego.desarrolladora.nombre} : '—'">Desarrolladora</dd>
+                <dt class="col-sm-4">Precio</dt>
+                <dd class="col-sm-8" th:text="${#numbers.formatDecimal(videojuego.precio, 1, 'POINT', 2, 'COMMA')} + ' €'">0 €</dd>
+                <dt class="col-sm-4">Stock</dt>
+                <dd class="col-sm-8" th:text="${videojuego.stock}">0</dd>
+                <dt class="col-sm-4">Lanzamiento</dt>
+                <dd class="col-sm-8" th:text="${#temporals.format(videojuego.fechaLanzamiento, 'dd/MM/yyyy')}">01/01/2020</dd>
+                <dt class="col-sm-4">Multijugador</dt>
+                <dd class="col-sm-8" th:text="${videojuego.esMultijugador} ? 'Sí' : 'No'">No</dd>
+            </dl>
+
+            <h2 class="h4 mt-4">Ficha técnica</h2>
+            <p th:if="${videojuego.fichaTecnica == null}" class="text-muted">Este videojuego no tiene ficha técnica.</p>
+            <dl class="row" th:if="${videojuego.fichaTecnica != null}">
+                <dt class="col-sm-4">Sistema operativo</dt>
+                <dd class="col-sm-8" th:text="${videojuego.fichaTecnica.sistemaOperativo}">SO</dd>
+                <dt class="col-sm-4">Procesador</dt>
+                <dd class="col-sm-8" th:text="${videojuego.fichaTecnica.procesador}">CPU</dd>
+                <dt class="col-sm-4">Memoria RAM</dt>
+                <dd class="col-sm-8" th:text="${videojuego.fichaTecnica.memoriaRamGb} + ' GB'">8 GB</dd>
+                <dt class="col-sm-4">Espacio en disco</dt>
+                <dd class="col-sm-8" th:text="${videojuego.fichaTecnica.espacioDiscoGb} + ' GB'">50 GB</dd>
+                <dt class="col-sm-4">Requiere internet</dt>
+                <dd class="col-sm-8" th:text="${videojuego.fichaTecnica.requiereInternet} ? 'Sí' : 'No'">No</dd>
+            </dl>
+
+            <a th:href="@{/videojuegos/editar/{id}(id=${videojuego.id})}" class="btn btn-primary">Editar</a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
